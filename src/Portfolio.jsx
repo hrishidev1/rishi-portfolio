@@ -36,10 +36,10 @@ const LinkedinIcon = ({ className = "w-5 h-5" }) => (
 
 // Animated Rotating Subtitles
 const ROTATING_TITLES = [
-  "AI & Machine Learning Engineer",
-  "Computer Vision Engineer",
-  "Backend Systems Engineer",
-  "Full Stack Software Developer"
+  "Software Engineer",
+  "Backend Engineer",
+  "AI/ML Engineer",
+  "Geospatial Software Engineer"
 ];
 
 export default function MaterialApplePortfolio() {
@@ -69,135 +69,100 @@ export default function MaterialApplePortfolio() {
   // Projects Data
   const projectsData = [
     {
-        id: "satellite-segmentation",
-        title: "Uncertainty-Aware SegFormer for Satellite Imagery",
-        category: "Machine Learning",
-        subtitle: "IEEE Research Paper • Remote Sensing & Evidential DL",
-        badge: "IEEE Research Paper",
-        badgeColor: "bg-blue-500/10 text-blue-600 border-blue-200",
-        description: "Designed a single-pass Evidential SegFormer architecture for multi-spectral land cover segmentation on DeepGlobe, achieving 65.81% mIoU with explicit epistemic uncertainty estimation.",
-        detailedOverview: "Engineered a Dirichlet-based Evidential Deep Learning (EDL) framework integrated with a hierarchical SegFormer transformer backbone for multi-spectral land cover segmentation. Trained on the DeepGlobe Land Cover benchmark using PyTorch and Rasterio, systematically tuning the KL regularization weight to balance pixel-level classification accuracy against out-of-distribution (OOD) uncertainty calibration.",
-        metrics: [
-            "Achieved 65.81% mIoU on DeepGlobe Land Cover, outperforming evidential U-Net (53.66%) and Swin (45.94%) baselines.",
-            "Delivered a 1.5x inference speedup over Monte Carlo Dropout (12.9s vs 19.9s batch latency) via single-pass Dirichlet logic.",
-            "Demonstrated superior failure localization with a 0.506 Spearman Rank Correlation between epistemic uncertainty and pixel errors (vs. 0.350 for MC Dropout).",
-            "Achieved 0.725 AUROC on synthetic motion blur corruptions for reliable out-of-distribution (OOD) safety detection."
-        ],
-        architectureDetails: [
-            "Hierarchical SegFormer Transformer Encoder paired with a lightweight All-MLP decoder head",
-            "Dirichlet Evidential Loss with KL divergence regularization for single-pass epistemic uncertainty estimation",
-            "High-throughput multi-spectral spatial raster parsing and pre-processing pipeline using PyTorch & Rasterio"
-        ],
-        tech: ["PyTorch", "SegFormer", "Evidential DL", "Rasterio", "DeepGlobe", "Python", "LaTeX"],
-        github: "https://github.com/hrishidev1/Transformer-based-satellite-segformer",
-        isResearchPaper: true
-    },
-    // Replace the medq-platform object with this:
-    {
-        id: "documind-ai",
-        title: "DocuMind AI – Enterprise Intelligent Document Processing",
-        category: "Backend / Web",
-        subtitle: "Intelligent PDF Extraction & Document Pipeline",
-        badge: "Full Stack / AI",
-        badgeColor: "bg-emerald-500/10 text-emerald-600 border-emerald-200",
-        description: "Architected an intelligent document processing engine that extracts structured schemas from complex PDFs with uncertainty-aware validation.",
-        detailedOverview: "DocuMind AI automates multi-page PDF and document ingestion using layout-aware parsing, vector chunking, and asynchronous queue workers. Integrated evidential confidence metrics to automatically route low-confidence extractions to a human-in-the-loop verification interface.",
-        metrics: [
-            "Sub-2s end-to-end multi-page PDF parsing and structured JSON extraction",
-            "High extraction precision on multi-column tables and unstructured PDF layouts",
-            "Uncertainty-aware review queue to prevent inaccurate data ingestion into target databases"
-        ],
-        architectureDetails: [
-            "FastAPI & Python backend with asynchronous Celery and Redis workers for PDF ingestion",
-            "PostgreSQL persistence with vector indexing for dynamic document search",
-            "Glassmorphic React dashboard displaying real-time extraction confidence scores"
-        ],
-        tech: ["Python", "FastAPI", "React", "PostgreSQL", "Celery", "Redis", "Tailwind CSS"],
-        github: "https://github.com"
-    },
-    {
-      id: "enterprise-rag",
-      title: "Enterprise RAG & Vector Indexing Search Engine",
-      category: "Machine Learning",
-      subtitle: "Generative AI & Semantic Retrieval",
-      badge: "GenAI & Systems",
-      badgeColor: "bg-purple-500/10 text-purple-600 border-purple-200",
-      description: "Built a low-latency Retrieval-Augmented Generation (RAG) pipeline leveraging custom vector indexing and semantic context chunking.",
-      detailedOverview: "Designed to query massive technical knowledge bases with high precision. Implemented context chunking heuristics, embedding distance metrics, and temperature-constrained LLM inference workflows to ensure zero hallucination in safety-critical retrieval tasks.",
+      id: "georisk-ai",
+      title: "GeoRisk AI — Geospatial Risk Intelligence Platform",
+      category: "Backend / Geospatial",
+      subtitle: "Geospatial Intelligence • AI/ML • Raster Analysis",
+      badge: "Flagship Project",
+      badgeColor: "bg-emerald-500/10 text-emerald-600 border-emerald-200",
+      description: "Built a full-stack geospatial risk intelligence platform for managing spatial study regions, GeoTIFF raster data, terrain analysis, and AI-based hazard assessment.",
+      detailedOverview: "GeoRisk AI combines backend services, geospatial raster processing, terrain analysis, semantic segmentation, and uncertainty-aware machine learning into a single workflow for geospatial risk analysis.",
       metrics: [
-        "Sub-200ms semantic search query latency",
-        "Significant reduction in model hallucination rates under context size constraints",
-        "Deterministic JSON API output structure for enterprise ingestion"
+        "Backend services for project and spatial data management using Python, FastAPI, PostgreSQL, SQLAlchemy, and PostGIS.",
+        "Deterministic GeoTIFF processing using Rasterio and GDAL, including terrain derivatives and raster transformations.",
+        "Integrated SegFormer-based satellite image segmentation with uncertainty-aware analysis using Evidential Deep Learning.",
+        "Interactive geospatial visualization and raster tile workflows for spatial analysis."
       ],
       architectureDetails: [
-        "Vector Database indexing with cosine similarity search",
-        "Custom overlapping sliding-window semantic chunking pipeline",
-        "Temperature-constrained LLM prompt routing logic"
+        "FastAPI backend with PostgreSQL, SQLAlchemy, and PostGIS for application and spatial data management.",
+        "Raster processing pipeline using Rasterio and GDAL for GeoTIFF validation and terrain analysis.",
+        "SegFormer semantic segmentation with Evidential Deep Learning for uncertainty-aware satellite imagery analysis."
       ],
-      tech: ["Python", "Vector Databases", "RAG", "Embeddings", "LLM Orchestration", "FastAPI"],
-      github: "https://github.com/hrishidev1/Agent-workflow-engine"
+      tech: [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "PostGIS",
+        "SQLAlchemy",
+        "Rasterio",
+        "GDAL",
+        "SegFormer",
+        "PyTorch"
+      ],
+      github: "https://github.com/hrishidev1/georisk-ai",
+      projectUrl: "https://georisk-ai-weld.vercel.app/",
+      demo: "https://georisk-ai-weld.vercel.app/"
     },
     {
       id: "terrawatch-gis",
-      title: "TerraWatch – Geospatial Landslide Analytics",
-      category: "Systems & Research",
-      subtitle: "GIS & Machine Learning Risk Mapping",
+      title: "TerraWatch — Geospatial Landslide Susceptibility Mapping",
+      category: "Geospatial ML",
+      subtitle: "GIS • Raster Analysis • Machine Learning",
       badge: "Geospatial ML",
       badgeColor: "bg-amber-500/10 text-amber-600 border-amber-200",
-      description: "Machine learning based susceptibility mapping platform utilizing geospatial rasters, spatial clustering, and interactive 3D visualizations.",
-      detailedOverview: "TerraWatch transforms raw satellite elevation and rainfall data into actionable landslide vulnerability hazard maps. Designed with custom raster normalization and clustering logic.",
+      description: "Developed a geospatial machine-learning workflow for landslide susceptibility mapping using satellite raster data and digital elevation models.",
+      detailedOverview: "TerraWatch processes geospatial raster data to extract terrain-related features and applies K-Means clustering to identify spatial landslide-risk zones, producing georeferenced susceptibility heatmaps.",
       metrics: [
-        "Processes multi-layer spatial TIFF rasters seamlessly",
-        "Interactive 3D vulnerability mapping rendering via Plotly",
-        "Applied data-driven risk indexing across terrain gradients"
+        "Processed geospatial raster data using Python, Rasterio, NumPy, and Matplotlib.",
+        "Extracted terrain-related features from satellite raster data and digital elevation models.",
+        "Applied K-Means clustering to identify and classify spatial landslide-risk zones.",
+        "Generated georeferenced susceptibility heatmaps for visualizing spatial variations in landslide risk."
       ],
       architectureDetails: [
-        "Geospatial data extraction using Rasterio and Pandas pipelines",
-        "Unsupervised spatial clustering combined with supervised risk classifiers",
-        "Plotly interactive web visualizer integration"
+        "Raster preprocessing and feature extraction using Rasterio and NumPy.",
+        "K-Means clustering for spatial landslide-risk zone identification.",
+        "Georeferenced visualization of susceptibility results."
       ],
-      tech: ["Python", "Rasterio", "Plotly", "NumPy", "Pandas", "Scikit-Learn"],
+      tech: [
+        "Python",
+        "Scikit-Learn",
+        "Rasterio",
+        "NumPy",
+        "Matplotlib"
+      ],
       github: "https://github.com/hrishidev1/Terrawatch2"
     },
     {
-      id: "quantum-cryptography",
-      title: "Quantum Cryptography & Protocol Simulator",
-      category: "Systems & Research",
-      subtitle: "Quantum Key Distribution & Security",
-      badge: "Quantum Computing",
-      badgeColor: "bg-indigo-500/10 text-indigo-600 border-indigo-200",
-      description: "Simulated quantum key distribution (BB84 protocol) to evaluate eavesdropping detection rates in secure financial transactions.",
-      detailedOverview: "Engineered quantum state simulation routines to model photon polarization and basis matching. Demonstrates physical-layer security guarantees against eavesdropping interception.",
+      id: "satellite-segmentation",
+      title: "Uncertainty-Aware SegFormer for Satellite Image Segmentation",
+      category: "Machine Learning",
+      subtitle: "IEEE Research • Computer Vision • Evidential Deep Learning",
+      badge: "IEEE Research Paper",
+      badgeColor: "bg-blue-500/10 text-blue-600 border-blue-200",
+      description: "Developed an uncertainty-aware semantic segmentation framework for satellite imagery by integrating Evidential Deep Learning with a SegFormer MiT-b3 architecture.",
+      detailedOverview: "Integrated an evidential prediction head with SegFormer to model pixel-level predictions using Dirichlet distributions and estimate epistemic uncertainty in a single forward pass. Evaluated the approach on the DeepGlobe Land Cover dataset and compared it with MC Dropout.",
       metrics: [
-        "Accurate detection of quantum bit error rate (QBER) during simulated intercept-resend attacks",
-        "Calculated key reconciliation efficiency under noisy channel conditions"
+        "Achieved 65.81% mIoU on the DeepGlobe Land Cover dataset.",
+        "Observed stronger uncertainty-error correlation with EDL (Spearman ρ = 0.506) compared with MC Dropout (ρ = 0.350).",
+        "Compared EDL and MC Dropout across segmentation accuracy, calibration, uncertainty localization, and inference cost.",
+        "Investigated the effect of KL-regularization strength on accuracy, calibration, and uncertainty discriminability."
       ],
       architectureDetails: [
-        "Quantum circuit generation and qubit state manipulation routines",
-        "Statistical error rate calculation module for secret key distillation"
+        "SegFormer MiT-b3 backbone for semantic segmentation.",
+        "Evidential Deep Learning prediction head using Dirichlet distributions for uncertainty estimation.",
+        "KL-regularized evidential training objective.",
+        "Evaluation of uncertainty behavior under synthetic out-of-distribution image corruptions."
       ],
-      tech: ["Python", "Quantum Logic", "Cryptography", "Algorithm Design"],
-      github: "https://github.com"
-    },
-    {
-      id: "parking-management",
-      title: "Concurrent Smart Parking & Token Architecture",
-      category: "Backend / Web",
-      subtitle: "Object-Oriented System Architecture",
-      badge: "Backend Engineering",
-      badgeColor: "bg-slate-500/10 text-slate-700 border-slate-200",
-      description: "Automated parking allocation and billing software with thread-safe slot reservation logic and transactional SQL persistence.",
-      detailedOverview: "A robust backend application designed for real-time slot occupancy tracking, dynamic pricing, and concurrent user slot reservation without double-booking.",
-      metrics: [
-        "Thread-safe slot booking persistence under concurrent thread executions",
-        "Optimized relational schema queries for instant availability lookup"
+      tech: [
+        "Python",
+        "PyTorch",
+        "SegFormer",
+        "Evidential Deep Learning",
+        "Rasterio",
+        "DeepGlobe"
       ],
-      architectureDetails: [
-        "Java OOP design patterns with thread synchronization blocks",
-        "Relational SQL schema with transactional integrity"
-      ],
-      tech: ["Java", "SQL", "OOP Patterns", "Database Design"],
-      github: "https://github.com"
+      github: "https://github.com/hrishidev1/Transformer-based-satellite-segformer",
+      isResearchPaper: true
     }
   ];
 
@@ -209,39 +174,48 @@ export default function MaterialApplePortfolio() {
   // Skills Categories
   const skillCategories = [
     {
-      title: "Languages",
+      title: "Languages & Core",
       skills: [
-        { name: "Python", level: "Expert", desc: "PyTorch, FastAPI, Data Science, Rasterio" },
-        { name: "C++", level: "Proficient", desc: "Data Structures, Algorithms, Memory Mgmt" },
-        { name: "Java", level: "Proficient", desc: "OOP, Concurrency, Enterprise Backend" },
-        { name: "SQL", level: "Advanced", desc: "Schema Design, Complex Queries, Indexing" }
+        { name: "Python", desc: "Backend development, PyTorch, data processing, geospatial workflows" },
+        { name: "SQL", desc: "Relational schemas, queries, data management" },
+        { name: "Java", desc: "Object-oriented programming and software development" },
+        { name: "C++", desc: "Data structures, algorithms, and programming fundamentals" }
       ]
     },
     {
-      title: "Machine Learning & AI",
+      title: "Backend & Databases",
       skills: [
-        { name: "PyTorch", level: "Advanced", desc: "Transformers, Custom Datasets, CUDA" },
-        { name: "Computer Vision", level: "Advanced", desc: "Semantic Segmentation, OpenCV, Rasterio" },
-        { name: "Transformers", level: "Advanced", desc: "SegFormer, Attention Mechanisms, Vision" },
-        { name: "Generative AI & RAG", level: "Advanced", desc: "Vector DBs, Semantic Chunking, Embeddings" }
+        { name: "FastAPI", desc: "REST APIs and backend services" },
+        { name: "PostgreSQL", desc: "Relational data storage and application backends" },
+        { name: "SQLAlchemy", desc: "Python ORM and database integration" },
+        { name: "PostGIS", desc: "Spatial database operations and geospatial data" }
       ]
     },
     {
-      title: "Backend & Web Architecture",
+      title: "AI & Machine Learning",
       skills: [
-        { name: "REST API Design", level: "Advanced", desc: "Middleware, Auth, Token Management" },
-        { name: "React / Next.js", level: "Proficient", desc: "Glassmorphism UI, Hooks, State, Tailwind" },
-        { name: "PostgreSQL / SQLite", level: "Advanced", desc: "Relational Schemas, Foreign Key Indexing" },
-        { name: "System Design", level: "Proficient", desc: "Fault Tolerance, Concurrency, Caching" }
+        { name: "PyTorch", desc: "Deep learning, custom datasets, and model development" },
+        { name: "SegFormer", desc: "Transformer-based semantic segmentation" },
+        { name: "Evidential Deep Learning", desc: "Uncertainty-aware prediction and calibration" },
+        { name: "Scikit-Learn", desc: "Machine learning workflows and clustering" }
       ]
     },
     {
-      title: "Tools & Environments",
+      title: "Geospatial & Data",
       skills: [
-        { name: "Git & GitHub", level: "Advanced", desc: "Branching, CI/CD, Collaborative Dev" },
-        { name: "Linux / Unix", level: "Proficient", desc: "Shell Scripting, Environment Config" },
-        { name: "LaTeX / Overleaf", level: "Advanced", desc: "IEEE Typesetting, Vector Math Formatting" },
-        { name: "CUDA & Jupyter", level: "Proficient", desc: "GPU Hardware Acceleration, Prototyping" }
+        { name: "Rasterio", desc: "GeoTIFF processing and raster analysis" },
+        { name: "GDAL", desc: "Geospatial raster processing and transformations" },
+        { name: "NumPy", desc: "Numerical computing and array-based data processing" },
+        { name: "Pandas", desc: "Data manipulation and analysis" }
+      ]
+    },
+    {
+      title: "Web & Development Tools",
+      skills: [
+        { name: "React", desc: "Frontend application development" },
+        { name: "JavaScript", desc: "Web application development" },
+        { name: "Git & GitHub", desc: "Version control and source-code management" },
+        { name: "Linux", desc: "Development environment and command-line workflows" }
       ]
     }
   ];
@@ -333,7 +307,7 @@ export default function MaterialApplePortfolio() {
             className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-blue-500/20 bg-blue-500/10 text-[#4285F4] text-xs font-bold tracking-wide"
             >
             <span className="w-2 h-2 rounded-full bg-[#34A853] animate-pulse" />
-            B.Tech CSE Graduate @ SRM IST • Open to Roles
+            B.Tech CSE Graduate @ SRM IST • Open to Software Engineering Roles
             </motion.div>
 
             <motion.h1 
@@ -373,7 +347,7 @@ export default function MaterialApplePortfolio() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl"
             >
-            Engineered transformer segmentation models for multi-spectral satellite imagery and resilient backend applications. Combining computer vision research with production software design.
+            Software engineer focused on backend development, AI/ML, and geospatial systems. I build APIs, data-intensive applications, and intelligent systems that turn complex technical problems into practical software.
             </motion.p>
 
             <motion.div 
@@ -433,15 +407,15 @@ export default function MaterialApplePortfolio() {
             <div className="space-y-2.5 pt-3 border-t border-slate-100/80 text-xs">
                 <div className="flex items-center justify-between">
                 <span className="text-slate-500 font-medium">Primary Focus</span>
-                <span className="font-bold text-slate-800">Transformers, ML & Backend</span>
+                <span className="font-bold text-slate-800">Backend Engineering, AI/ML & Geospatial Systems</span>
                 </div>
                 <div className="flex items-center justify-between">
                 <span className="text-slate-500 font-medium">Research</span>
-                <span className="font-bold text-[#34A853]">IEEE Manuscript Completed</span>
+                <span className="font-bold text-[#34A853]">IEEE Research Publication</span>
                 </div>
                 <div className="flex items-center justify-between">
                 <span className="text-slate-500 font-medium">Location</span>
-                <span className="font-bold text-slate-800">Bangalore / Calicut, India</span>
+                <span className="font-bold text-slate-800">Bengaluru, India</span>
                 </div>
             </div>
 
@@ -470,19 +444,19 @@ export default function MaterialApplePortfolio() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="p-6 rounded-[24px] bg-white/60 backdrop-blur-xl border border-white/80 shadow-sm text-center">
             <span className="block text-3xl font-extrabold text-[#4285F4]">IEEE</span>
-            <span className="text-xs font-semibold text-slate-500 mt-1 block">Satellite Paper</span>
+            <span className="text-xs font-semibold text-slate-500 mt-1 block">Research Publication</span>
           </div>
           <div className="p-6 rounded-[24px] bg-white/60 backdrop-blur-xl border border-white/80 shadow-sm text-center">
             <span className="block text-3xl font-extrabold text-[#34A853]">SRM IST</span>
-            <span className="text-xs font-semibold text-slate-500 mt-1 block">B.Tech CSE '26</span>
+            <span className="text-xs font-semibold text-slate-500 mt-1 block">B.Tech CSE • 2026</span>
           </div>
           <div className="p-6 rounded-[24px] bg-white/60 backdrop-blur-xl border border-white/80 shadow-sm text-center">
-            <span className="block text-3xl font-extrabold text-[#EA4335]">DocuMind</span>
-            <span className="text-xs font-semibold text-slate-500 mt-1 block">Document AI App</span>
+            <span className="block text-3xl font-extrabold text-[#EA4335]">GeoRisk AI</span>
+            <span className="text-xs font-semibold text-slate-500 mt-1 block">Geospatial Intelligence</span>
           </div>
           <div className="p-6 rounded-[24px] bg-white/60 backdrop-blur-xl border border-white/80 shadow-sm text-center">
-            <span className="block text-3xl font-extrabold text-[#FBBC05]">RAG & CV</span>
-            <span className="text-xs font-semibold text-slate-500 mt-1 block">AI Pipelines</span>
+            <span className="block text-3xl font-extrabold text-[#FBBC05]">Backend + AI</span>
+            <span className="text-xs font-semibold text-slate-500 mt-1 block">Software Engineering</span>
           </div>
         </div>
       </section>
@@ -493,7 +467,7 @@ export default function MaterialApplePortfolio() {
           <span className="text-xs font-bold uppercase tracking-widest text-[#4285F4]">Core Capabilities</span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Technologies & Architecture</h2>
           <p className="text-slate-500 max-w-lg mx-auto text-sm">
-            Applied knowledge across deep learning models, software design patterns, and relational data architecture.
+            Technologies I use to build backend systems, machine learning workflows, and geospatial applications.
           </p>
         </div>
 
@@ -517,7 +491,6 @@ export default function MaterialApplePortfolio() {
                   <div key={i} className="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 space-y-1 hover:border-blue-200 transition-all">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-slate-800 text-sm">{s.name}</span>
-                      <span className="text-[10px] font-bold text-[#4285F4] bg-blue-50 px-2 py-0.5 rounded-full">{s.level}</span>
                     </div>
                     <p className="text-[11px] text-slate-500 leading-tight">{s.desc}</p>
                   </div>
@@ -615,32 +588,32 @@ export default function MaterialApplePortfolio() {
         <div className="rounded-[32px] bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white p-8 sm:p-12 shadow-2xl relative overflow-hidden space-y-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-bold">
-              <Sparkles className="w-3.5 h-3.5 text-[#FBBC05]" /> IEEE Publication Manuscript
+              <Sparkles className="w-3.5 h-3.5 text-[#FBBC05]" /> IEEE Research Publication
             </div>
-            <span className="text-xs font-mono text-slate-400">SRM IST Academic Project</span>
+            <span className="text-xs font-mono text-slate-400">SRM IST • Research Publication</span>
           </div>
 
           <div className="space-y-4 max-w-3xl">
             <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
-              Uncertainty-Aware Transformer-based Semantic Segmentation for Satellite Imagery
+              Uncertainty-Aware SegFormer for Satellite Image Segmentation Using Evidential Deep Learning
             </h2>
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Formulated vector mathematics, spatial dataset loading logic, and uncertainty quantification bounds for multi-spectral remote sensing datasets. Formatted to IEEE publication standards.
+              Developed an uncertainty-aware semantic segmentation framework using SegFormer MiT-b3 and Evidential Deep Learning (EDL) for satellite imagery. Evaluated on the DeepGlobe Land Cover dataset, the study examines segmentation accuracy, calibration, uncertainty localization, and out-of-distribution behavior.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-800 text-xs">
             <div>
-              <span className="text-slate-400 block font-semibold">Model Architecture</span>
-              <span className="text-white font-bold text-sm">SegFormer / PyTorch</span>
+              <span className="text-slate-400 block font-semibold">Benchmark</span>
+              <span className="text-white font-bold text-sm">65.81% mIoU • DeepGlobe</span>
             </div>
             <div>
-              <span className="text-slate-400 block font-semibold">Spatial Processing</span>
-              <span className="text-white font-bold text-sm">Rasterio / Multi-spectral</span>
+              <span className="text-slate-400 block font-semibold">Uncertainty</span>
+              <span className="text-white font-bold text-sm">EDL • Spearman ρ = 0.506</span>
             </div>
             <div>
-              <span className="text-slate-400 block font-semibold">Reliability Metric</span>
-              <span className="text-white font-bold text-sm">Pixel Uncertainty Map</span>
+              <span className="text-slate-400 block font-semibold">Comparison</span>
+              <span className="text-white font-bold text-sm">MC Dropout ρ = 0.350</span>
             </div>
           </div>
 
