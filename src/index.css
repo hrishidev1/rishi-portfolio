@@ -1,3 +1,241 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+
+  /* Warm architectural obsidian dark palette */
+  --bg-canvas: #0c0c0b;
+  --bg-surface: #131311;
+  --bg-elevated: #1b1b18;
+  --border-subtle: rgba(238, 236, 229, 0.09);
+  --border-strong: rgba(238, 236, 229, 0.19);
+  --text-primary: #eeece5;
+  --text-secondary: #a2a096;
+  --text-muted: #6f6e66;
+  --accent: #d8b888;
+  --emerald: #4ade80;
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.09);
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']),
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='light']),
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* Warm architectural paper light palette */
+  --bg-canvas: #f8f7f3;
+  --bg-surface: #ffffff;
+  --bg-elevated: #efede6;
+  --border-subtle: rgba(24, 24, 21, 0.11);
+  --border-strong: rgba(24, 24, 21, 0.28);
+  --text-primary: #151513;
+  --text-secondary: #55544d;
+  --text-muted: #807e76;
+  --accent: #8f6228;
+  --emerald: #15803d;
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.07);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--text-primary);
+    color: var(--bg-canvas);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Understated editorial inline link */
+.editorial-link {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 150ms ease, color 150ms ease;
+}
+
+.editorial-link:hover {
+  text-decoration-color: var(--text-primary);
+}
+
+/* Subtle architectural blueprint dot matrix for diagram canvas */
+.diagram-dot-bg {
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flow-dash {
+    stroke-dasharray: 5 5;
+    animation: flowDash 18s linear infinite;
+  }
+
+  @keyframes flowDash {
+    to {
+      stroke-dashoffset: -120;
+    }
+  }
+}
+
+/* Native <dialog> Architectural Case Study Drawer */
+dialog.case-study-drawer {
+  margin: 0 0 0 auto;
+  padding: 0;
+  width: min(100vw, 44rem);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  border: 0;
+  border-left: 1px solid var(--border-strong);
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.4);
+}
+
+dialog.case-study-drawer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.case-study-drawer:modal,
+dialog.command-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.case-study-drawer::backdrop,
+dialog.command-dialog::backdrop {
+  background: rgba(10, 10, 9, 0.7);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Native <dialog> Command Palette (⌘K) */
+dialog.command-dialog {
+  margin: min(14vh, 7rem) auto auto;
+  padding: 0;
+  width: min(92vw, 36rem);
+  max-width: 36rem;
+  max-height: 70dvh;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48);
+  overflow: hidden;
+}
+
+dialog.command-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.case-study-drawer {
+    opacity: 0;
+    transform: translateX(1.25rem);
+    transition:
+      opacity 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      overlay 200ms allow-discrete,
+      display 200ms allow-discrete;
+    transition-behavior: allow-discrete;
+  }
+
+  dialog.case-study-drawer[open] {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  @starting-style {
+    dialog.case-study-drawer[open] {
+      opacity: 0;
+      transform: translateX(1.25rem);
+    }
+  }
+
+  dialog.command-dialog {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+    transition:
+      opacity 160ms ease-out,
+      transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      overlay 160ms allow-discrete,
+      display 160ms allow-discrete;
+    transition-behavior: allow-discrete;
+  }
+
+  dialog.command-dialog[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    dialog.command-dialog[open] {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.98);
+    }
+  }
+}
+
+/* Post-interaction form validation (:user-invalid with graceful fallback) */
+.form-control:is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--danger);
+  background-color: var(--danger-soft);
+}
+
+.form-control:is(:user-invalid, .user-invalid-fallback) + .field-error {
+  display: flex;
+}
+
+.field-error {
+  display: none;
+  color: var(--danger);
+}
+
+/* Visually hidden utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
