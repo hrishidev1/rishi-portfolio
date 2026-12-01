@@ -1,16 +1,39 @@
-# React + Vite
+# Hrishikesh S Raj — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal engineering portfolio built with React 19, Vite, Tailwind CSS, and Framer Motion, showcasing flagship systems (**Juno**, **MedQ**, **Uncertainty-Aware SegFormer**, **GeoRisk AI**), independent client deliveries, and IEEE deep learning research.
 
-Currently, two official plugins are available:
+**Live Site:** [rishi-portfolio1.vercel.app](https://rishi-portfolio1.vercel.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Highlights
 
-## React Compiler
+- **Interactive System Architecture Canvas:** Switch live between custom SVG system topologies for Juno, MedQ, SegFormer, and GeoRisk AI right in the hero.
+- **Architectural Case Study Drawer (`?project=<slug>`):** Native `<dialog>` reading sheets with shareable deep links, browser history sync, and full architecture/trade-off breakdowns.
+- **Command Palette (`⌘K` / `Ctrl+K`):** Keyboard-driven quick navigation across case studies, sections, Resume PDF, IEEE paper, email copy, and theme switching.
+- **Dark Obsidian / Light Archival Paper Theme:** Persisted via `localStorage` with zero-flash `<meta name="color-scheme">` initialization and cross-tab sync.
+- **Accessible Contact Form:** Post-interaction `:user-invalid` validation with ARIA live announcements wired to Formspree.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Project Structure
 
-## Expanding the Oxlint configuration
+```text
+src/
+├── components/   # Navbar, ArchitectureCanvas, ProjectDrawer, CommandPalette, ThemeToggle
+├── data/         # Structured portfolio content (profile, projects, clients, skills)
+├── hooks/        # useTheme, useProjectDrawer (?project=slug), useBangaloreTime
+├── sections/     # Hero, Projects, ClientWork, Research, Background, Contact, Footer
+├── App.jsx
+└── index.css     # Semantic theme tokens & native <dialog> styles
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Local Development
+
+```bash
+npm install
+npm run dev
+```
+
+## Lint & Production Build
+
+```bash
+npm run lint
+npm run build
+```
