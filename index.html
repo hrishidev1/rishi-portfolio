@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="color-scheme" content="light dark" />
     <script>
       (function () {
         var meta = document.querySelector('meta[name="color-scheme"]');
@@ -11,34 +11,34 @@
         try {
           stored = localStorage.getItem('color-scheme');
         } catch (e) {}
-        var theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
+        var theme = stored === 'light' || stored === 'dark' ? stored : 'light';
         if (meta) meta.setAttribute('content', theme);
         document.documentElement.dataset.theme = theme;
       })();
     </script>
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Hrishikesh S Raj — Software Engineer</title>
+    <title>Hrishikesh S Raj | Full-Stack Engineer &amp; Founder, ZeroWait Solutions</title>
     <meta
       name="description"
-      content="Hrishikesh S Raj (Rishi) — Full-Stack & Backend Software Engineer building multi-tenant SaaS, real-time systems, and applied deep learning."
+      content="Founder and partner at ZeroWait Solutions in Bengaluru. Explore four delivered client platforms, MedQ, GeoRisk AI and my first-author IEEE research."
     />
 
-    <meta property="og:title" content="Hrishikesh S Raj — Software Engineer" />
+    <meta
+      property="og:title"
+      content="Hrishikesh S Raj | Full-Stack Engineer &amp; Founder, ZeroWait Solutions"
+    />
     <meta
       property="og:description"
-      content="Building backend systems, multi-tenant platforms (Juno), real-time queue infrastructure (MedQ), and uncertainty-aware deep learning."
+      content="I work with clients from system design to launch. Explore my software, project highlights and satellite imaging research."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://rishi-portfolio1.vercel.app/" />
 
-    <!-- Editorial Typography: Newsreader (serif) + Inter (sans) + JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="canonical" href="https://rishi-portfolio1.vercel.app/" />
+    <meta property="og:image" content="https://rishi-portfolio1.vercel.app/share.jpg" />
+    <meta property="og:image:alt" content="Hrishikesh S Raj, founder and full-stack engineer" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <div id="root"></div>

@@ -1,24 +1,9 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import {
-  ArrowRight,
-  Copy,
-  ExternalLink,
-  FileText,
-  Layers,
-  Moon,
-  Search,
-  Sun,
-} from 'lucide-react';
+import { ArrowRight, Copy, ExternalLink, FileText, Layers, Moon, Search, Sun } from 'lucide-react';
 import { profile } from '../data/profile';
 import { projects } from '../data/projects';
 
-export default function CommandPalette({
-  open,
-  onClose,
-  onOpenProject,
-  theme,
-  onToggleTheme,
-}) {
+export default function CommandPalette({ open, onClose, onOpenProject, theme, onToggleTheme }) {
   const dialogRef = useRef(null);
   const inputRef = useRef(null);
   const titleId = useId();
@@ -28,19 +13,79 @@ export default function CommandPalette({
   const actions = useMemo(() => {
     const projectItems = projects.map((p) => ({
       id: `project-${p.slug}`,
-      group: 'Case Studies',
+      group: 'Projects',
       label: `${p.title} — ${p.subtitle}`,
-      meta: p.metric,
+      meta: p.status,
       icon: Layers,
       run: () => onOpenProject(p.slug),
     }));
 
     const navItems = [
-      { id: 'nav-systems', group: 'Navigate', label: 'Selected Systems', meta: '#systems', icon: ArrowRight, run: () => { window.location.hash = 'systems'; } },
-      { id: 'nav-clients', group: 'Navigate', label: 'Independent Client Work', meta: '#clients', icon: ArrowRight, run: () => { window.location.hash = 'clients'; } },
-      { id: 'nav-research', group: 'Navigate', label: 'IEEE Publication', meta: '#research', icon: ArrowRight, run: () => { window.location.hash = 'research'; } },
-      { id: 'nav-background', group: 'Navigate', label: 'Toolkit, Experience & Resume', meta: '#background', icon: ArrowRight, run: () => { window.location.hash = 'background'; } },
-      { id: 'nav-contact', group: 'Navigate', label: 'Contact', meta: '#contact', icon: ArrowRight, run: () => { window.location.hash = 'contact'; } },
+      ...[
+        ['capabilities', 'What I do · Services'],
+        ['expertise', 'Technical expertise · Skills'],
+        ['timeline', 'Experience and education'],
+        ['current', 'Currently building'],
+      ].map(([id, label]) => ({
+        id: 'nav-' + id,
+        group: 'Navigate',
+        label,
+        meta: '#' + id,
+        icon: ArrowRight,
+        run: () => {
+          window.location.hash = id;
+        },
+      })),
+      {
+        id: 'nav-systems',
+        group: 'Navigate',
+        label: 'Selected work',
+        meta: '#systems',
+        icon: ArrowRight,
+        run: () => {
+          window.location.hash = 'systems';
+        },
+      },
+      {
+        id: 'nav-clients',
+        group: 'Navigate',
+        label: 'ZeroWait Solutions and client work',
+        meta: '#clients',
+        icon: ArrowRight,
+        run: () => {
+          window.location.hash = 'clients';
+        },
+      },
+      {
+        id: 'nav-research',
+        group: 'Navigate',
+        label: 'IEEE Publication',
+        meta: '#research',
+        icon: ArrowRight,
+        run: () => {
+          window.location.hash = 'research';
+        },
+      },
+      {
+        id: 'nav-background',
+        group: 'Navigate',
+        label: 'Experience & Résumé',
+        meta: '#background',
+        icon: ArrowRight,
+        run: () => {
+          window.location.hash = 'background';
+        },
+      },
+      {
+        id: 'nav-contact',
+        group: 'Navigate',
+        label: 'Contact',
+        meta: '#contact',
+        icon: ArrowRight,
+        run: () => {
+          window.location.hash = 'contact';
+        },
+      },
     ];
 
     const quickItems = [
@@ -55,10 +100,15 @@ export default function CommandPalette({
       {
         id: 'act-paper',
         group: 'Actions',
-        label: 'Open IEEE Research Paper',
-        meta: 'PDF',
+        label: 'Read the research paper',
+        meta: 'IEEE',
         icon: FileText,
-        run: () => window.open(profile.researchPaperUrl, '_blank', 'noopener,noreferrer'),
+        run: () =>
+          window.open(
+            projects.find((p) => p.category === 'Research').url,
+            '_blank',
+            'noopener,noreferrer',
+          ),
       },
       {
         id: 'act-email',
@@ -71,7 +121,7 @@ export default function CommandPalette({
       {
         id: 'act-theme',
         group: 'Actions',
-        label: theme === 'dark' ? 'Switch to Light Paper Theme' : 'Switch to Dark Obsidian Theme',
+        label: theme === 'dark' ? 'Switch to Light Theme' : 'Switch to Dark Theme',
         meta: 'Theme',
         icon: theme === 'dark' ? Sun : Moon,
         run: () => onToggleTheme(),
@@ -104,7 +154,7 @@ export default function CommandPalette({
       (item) =>
         item.label.toLowerCase().includes(q) ||
         item.group.toLowerCase().includes(q) ||
-        item.meta.toLowerCase().includes(q)
+        item.meta.toLowerCase().includes(q),
     );
   }, [actions, query]);
 
@@ -151,7 +201,9 @@ export default function CommandPalette({
     };
 
     let pressedOutside = false;
-    const onDown = (e) => { pressedOutside = isOutside(e); };
+    const onDown = (e) => {
+      pressedOutside = isOutside(e);
+    };
     const onUp = (e) => {
       if (pressedOutside && isOutside(e) && dialog.open) dialog.close();
       pressedOutside = false;
@@ -163,6 +215,12 @@ export default function CommandPalette({
       dialog.removeEventListener('pointerup', onUp);
     };
   }, []);
+
+  useEffect(() => {
+    dialogRef.current
+      ?.querySelector('[data-selected=true]')
+      ?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  }, [activeIndex]);
 
   const executeItem = (item) => {
     dialogRef.current?.close();
@@ -202,7 +260,7 @@ export default function CommandPalette({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder="Search systems, actions, links..."
+          placeholder="Search projects, actions and links…"
           aria-label="Search commands"
           className="w-full bg-transparent text-sm text-ink placeholder:text-ink-muted focus:outline-none"
         />
@@ -224,7 +282,8 @@ export default function CommandPalette({
               <button
                 key={item.id}
                 type="button"
-                onMouseEnter={() => setActiveIndex(idx)}
+                onMouseMove={() => setActiveIndex(idx)}
+                data-selected={isSelected}
                 onClick={() => executeItem(item)}
                 className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-left transition-colors ${
                   isSelected
@@ -239,7 +298,9 @@ export default function CommandPalette({
                   />
                   <span className="text-[13px] truncate">{item.label}</span>
                 </div>
-                <span className="font-mono text-[10px] text-ink-muted shrink-0">{item.meta}</span>
+                <span className="hidden sm:inline font-mono text-[10px] text-ink-muted shrink-0">
+                  {item.meta}
+                </span>
               </button>
             );
           })

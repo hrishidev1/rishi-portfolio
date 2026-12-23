@@ -1,3 +1,6 @@
+import Capabilities from './sections/Capabilities';
+import Expertise from './sections/Expertise';
+import Current from './sections/Current';
 import { useCallback, useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { projects } from './data/projects';
@@ -43,18 +46,17 @@ export default function App() {
           Skip to main content
         </a>
 
-        <Navbar
-          theme={theme}
-          onToggleTheme={toggleTheme}
-          onOpenCommand={openCommand}
-        />
+        <Navbar theme={theme} onToggleTheme={toggleTheme} onOpenCommand={openCommand} />
 
         <main id="main-content">
-          <Hero onOpenProject={openProject} onOpenCommand={openCommand} />
+          <Hero />
+          <Capabilities />
           <Projects onOpenProject={openProject} />
-          <ClientWork />
+          <ClientWork onOpenProject={openProject} />
           <Research onOpenProject={openProject} />
+          <Expertise />
           <Background />
+          <Current />
           <Contact />
         </main>
 

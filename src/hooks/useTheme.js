@@ -7,7 +7,7 @@ function getInitialTheme() {
     const attr = document.documentElement.dataset.theme;
     if (attr === 'light' || attr === 'dark') return attr;
   }
-  return 'dark';
+  return 'light';
 }
 
 function applyThemeToDom(theme) {
@@ -29,7 +29,7 @@ export function useTheme() {
   useEffect(() => {
     const handleStorage = (event) => {
       if (event.key !== STORAGE_KEY) return;
-      const next = event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : 'dark';
+      const next = event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : 'light';
       setTheme(next);
     };
 

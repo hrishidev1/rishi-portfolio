@@ -1,39 +1,15 @@
-# Hrishikesh S Raj — Portfolio
+# Hrishikesh S Raj | Portfolio
 
-Personal engineering portfolio built with React 19, Vite, Tailwind CSS, and Framer Motion, showcasing flagship systems (**Juno**, **MedQ**, **Uncertainty-Aware SegFormer**, **GeoRisk AI**), independent client deliveries, and IEEE deep learning research.
+A React and Vite portfolio for a full-stack engineer and founder of ZeroWait Solutions. It includes a project index, an IEEE publication, a public FDE résumé and a contact form.
 
-**Live Site:** [rishi-portfolio1.vercel.app](https://rishi-portfolio1.vercel.app/)
+## Development
 
-## Highlights
+Use Node.js 24 and run `npm ci`, followed by `npm run dev`. Run `npm run lint` and `npm run build` before reviewing the production build with `npm run preview`.
 
-- **Interactive System Architecture Canvas:** Switch live between custom SVG system topologies for Juno, MedQ, SegFormer, and GeoRisk AI right in the hero.
-- **Architectural Case Study Drawer (`?project=<slug>`):** Native `<dialog>` reading sheets with shareable deep links, browser history sync, and full architecture/trade-off breakdowns.
-- **Command Palette (`⌘K` / `Ctrl+K`):** Keyboard-driven quick navigation across case studies, sections, Resume PDF, IEEE paper, email copy, and theme switching.
-- **Dark Obsidian / Light Archival Paper Theme:** Persisted via `localStorage` with zero-flash `<meta name="color-scheme">` initialization and cross-tab sync.
-- **Accessible Contact Form:** Post-interaction `:user-invalid` validation with ARIA live announcements wired to Formspree.
+## Content
 
-## Project Structure
-
-```text
-src/
-├── components/   # Navbar, ArchitectureCanvas, ProjectDrawer, CommandPalette, ThemeToggle
-├── data/         # Structured portfolio content (profile, projects, clients, skills)
-├── hooks/        # useTheme, useProjectDrawer (?project=slug), useBangaloreTime
-├── sections/     # Hero, Projects, ClientWork, Research, Background, Contact, Footer
-├── App.jsx
-└── index.css     # Semantic theme tokens & native <dialog> styles
-```
-
-## Local Development
-
-```bash
-npm install
-npm run dev
-```
-
-## Lint & Production Build
-
-```bash
-npm run lint
-npm run build
-```
+- Edit project summaries in `src/data/projects.js`. The first three entries appear under Selected work. Preserve their slugs for existing links, including `?project=medq`.
+- Update the expandable work index in `src/data/clients.js`. The timeline and interactive toolkit use `src/data/profile.js` and `src/data/skills.js`.
+- Project covers are original SVG illustrations in `src/components/ProjectArt.jsx`. Keep client materials, private implementation details, app screenshots and internal diagrams out of the site. Everything under `public/` is copied to the build.
+- Fonts are bundled locally. The FDE download is a sanitised, standalone document. Keep phone numbers and private technical material out of that file. The theme follows the saved choice. Ctrl+K or Cmd+K opens search. Reduced motion follows the visitor's system preference.
+- The contact form uses the existing Formspree endpoint. Testing validation does not require sending a message.

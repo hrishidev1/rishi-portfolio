@@ -2,46 +2,41 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  color-scheme: light dark;
-
-  /* Warm architectural obsidian dark palette */
-  --bg-canvas: #0c0c0b;
-  --bg-surface: #131311;
-  --bg-elevated: #1b1b18;
-  --border-subtle: rgba(238, 236, 229, 0.09);
-  --border-strong: rgba(238, 236, 229, 0.19);
-  --text-primary: #eeece5;
-  --text-secondary: #a2a096;
-  --text-muted: #6f6e66;
-  --accent: #d8b888;
-  --emerald: #4ade80;
-  --danger: #f87171;
-  --danger-soft: rgba(248, 113, 113, 0.09);
-}
-
-:root:has(> head > meta[name='color-scheme'][content='dark']),
-:root[data-theme='dark'] {
-  color-scheme: dark;
-}
-
-:root:has(> head > meta[name='color-scheme'][content='light']),
+:root,
 :root[data-theme='light'] {
   color-scheme: light;
+  --bg-canvas: #f8f9fd;
+  --bg-surface: #eef1fa;
+  --bg-elevated: #e3e8f7;
+  --border-subtle: #12244624;
+  --border-strong: #12244646;
+  --text-primary: #111d38;
+  --text-secondary: #42506a;
+  --text-muted: #53617b;
+  --accent: #294edb;
+  --on-accent: #fff;
+  --accent-hover: #193cb9;
+  --emerald: #137353;
+  --danger: #bf2337;
+  --danger-soft: #bf233710;
+}
 
-  /* Warm architectural paper light palette */
-  --bg-canvas: #f8f7f3;
-  --bg-surface: #ffffff;
-  --bg-elevated: #efede6;
-  --border-subtle: rgba(24, 24, 21, 0.11);
-  --border-strong: rgba(24, 24, 21, 0.28);
-  --text-primary: #151513;
-  --text-secondary: #55544d;
-  --text-muted: #807e76;
-  --accent: #8f6228;
-  --emerald: #15803d;
-  --danger: #dc2626;
-  --danger-soft: rgba(220, 38, 38, 0.07);
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-canvas: #0c1222;
+  --bg-surface: #131d32;
+  --bg-elevated: #1d2b45;
+  --border-subtle: #cdd9ff22;
+  --border-strong: #cdd9ff49;
+  --text-primary: #f0f4ff;
+  --text-secondary: #c1cce1;
+  --text-muted: #a5b4ce;
+  --accent: #9baeff;
+  --on-accent: #0c1222;
+  --accent-hover: #bbcbff;
+  --emerald: #67dfb7;
+  --danger: #ff939e;
+  --danger-soft: #ff939e18;
 }
 
 @layer base {
@@ -91,26 +86,7 @@
   text-decoration-color: var(--text-primary);
 }
 
-/* Subtle architectural blueprint dot matrix for diagram canvas */
-.diagram-dot-bg {
-  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
-  background-size: 20px 20px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .flow-dash {
-    stroke-dasharray: 5 5;
-    animation: flowDash 18s linear infinite;
-  }
-
-  @keyframes flowDash {
-    to {
-      stroke-dashoffset: -120;
-    }
-  }
-}
-
-/* Native <dialog> Architectural Case Study Drawer */
+/* Native <dialog> Project overview */
 dialog.case-study-drawer {
   margin: 0 0 0 auto;
   padding: 0;

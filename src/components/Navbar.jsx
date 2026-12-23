@@ -1,145 +1,126 @@
-import { useState } from 'react';
-import { Command, Menu, X } from 'lucide-react';
-import { profile } from '../data/profile';
-import { useBangaloreTime } from '../hooks/useBangaloreTime';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, Menu, Search, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 import ThemeToggle from './ThemeToggle';
+import { profile } from '../data/profile';
 
-const NAV_LINKS = [
-  { href: '#systems', label: 'Systems' },
-  { href: '#clients', label: 'Clients' },
-  { href: '#research', label: 'Research' },
-  { href: '#background', label: 'Toolkit & Bio' },
-  { href: '#contact', label: 'Contact' },
+const sections = [
+  ['capabilities', 'Services'],
+  ['systems', 'Work'],
+  ['clients', 'ZeroWait'],
+  ['research', 'Research'],
+  ['expertise', 'Skills'],
+  ['background', 'About'],
+  ['current', 'Now'],
+  ['contact', 'Contact'],
 ];
 
 export default function Navbar({ theme, onToggleTheme, onOpenCommand }) {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const istTime = useBangaloreTime();
-
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('');
+  const toggle = useRef(null);
+  const header = useRef(null);
+  useEffect(() => {
+    const anchors = sections.map(([id]) => document.getElementById(id));
+    const update = () => {
+      const last = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+      setActive(
+        last
+          ? 'contact'
+          : anchors.filter((el) => el.getBoundingClientRect().top < 160).at(-1)?.id || '',
+      );
+    };
+    const dismiss = (e) => {
+      if (!header.current?.contains(e.target)) setOpen(false);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('focusin', dismiss);
+    return () => {
+      window.removeEventListener('scroll', update);
+      document.removeEventListener('pointerdown', dismiss);
+      document.removeEventListener('focusin', dismiss);
+    };
+  }, []);
+  const links = sections.map(([id, label]) => (
+    <a
+      key={id}
+      href={'#' + id}
+      aria-current={active === id ? 'location' : undefined}
+      onClick={() => setOpen(false)}
+    >
+      {label}
+    </a>
+  ));
   return (
-    <header className="sticky top-0 z-40 bg-canvas/85 backdrop-blur-md border-b border-line">
-      <nav
-        aria-label="Primary"
-        className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 h-16 flex items-center justify-between gap-6"
-      >
-        {/* Left: Identity + live IST time */}
-        <div className="flex items-center gap-4">
-          <a
-            href="#top"
-            className="inline-flex items-center gap-2.5 text-sm font-medium tracking-[-0.01em] text-ink hover:opacity-85 transition-opacity"
-          >
-            <img
-              src={profile.avatar}
-              alt=""
-              width={26}
-              height={26}
-              className="w-[26px] h-[26px] rounded-full object-cover border border-line-strong"
-            />
-            <span>{profile.name}</span>
-          </a>
-
-          {istTime && (
-            <span className="hidden lg:inline-flex items-center gap-1.5 font-mono text-[11px] text-ink-muted border-l border-line pl-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-live" aria-hidden="true" />
-              BLR {istTime} IST
-            </span>
-          )}
-        </div>
-
-        {/* Center: Clean nav links */}
-        <div className="hidden md:flex items-center gap-7">
-          {NAV_LINKS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-[13px] text-ink-secondary hover:text-ink transition-colors"
-            >
-              {item.label}
-            </a>
-          ))}
-        </div>
-
-        {/* Right: ⌘K Command Palette + Resume + Theme */}
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={onOpenCommand}
-            aria-label="Open command menu"
-            className="hidden sm:inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-line bg-surface text-xs text-ink-secondary hover:text-ink hover:border-line-strong transition-colors"
-          >
-            <Command className="w-3.5 h-3.5 text-ink-muted" aria-hidden="true" />
-            <span className="hidden lg:inline text-[12px]">Jump to...</span>
-            <kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-elevated text-ink-muted">
-              ⌘K
-            </kbd>
-          </button>
-
-          <a
-            href={profile.resumeUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-lg border border-line-strong bg-surface text-xs font-medium text-ink hover:border-accent hover:text-accent transition-colors"
-          >
-            Resume ↗
-          </a>
-
-          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-nav-menu"
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-full text-ink-secondary hover:text-ink hover:bg-elevated transition-colors"
-          >
-            {mobileOpen ? (
-              <X className="w-4 h-4" aria-hidden="true" />
-            ) : (
-              <Menu className="w-4 h-4" aria-hidden="true" />
-            )}
-          </button>
-        </div>
-      </nav>
-
-      {mobileOpen && (
-        <div
-          id="mobile-nav-menu"
-          className="md:hidden border-t border-line bg-canvas px-6 py-4 space-y-2.5"
+    <header
+      className="mast"
+      ref={header}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape' && open) {
+          setOpen(false);
+          toggle.current.focus();
+        }
+      }}
+    >
+      <nav aria-label="Primary" className="shell nav">
+        <a
+          className="brand"
+          href="#top"
+          onClick={() => setOpen(false)}
+          aria-label="Hrishikesh S Raj, home"
         >
-          {NAV_LINKS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={() => setMobileOpen(false)}
-              className="block py-1 text-sm text-ink-secondary hover:text-ink transition-colors"
-            >
-              {item.label}
-            </a>
-          ))}
-          <div className="pt-2 border-t border-line flex items-center gap-4">
-            <a
-              href={profile.resumeUrl}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => setMobileOpen(false)}
-              className="text-sm font-medium text-ink"
-            >
-              Resume (PDF) ↗
-            </a>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenCommand();
-              }}
-              className="text-sm text-ink-secondary hover:text-ink"
-            >
-              Command menu (⌘K)
-            </button>
-          </div>
+          <img src="/favicon.svg" width="30" height="30" alt="" />
+          Hrishikesh<span>.</span>
+        </a>
+        <div className="nav-links">{links}</div>
+        <div className="nav-tools">
+          <button
+            className="nav-search"
+            aria-label="Open command menu"
+            title="Search (Ctrl / ⌘ K)"
+            onClick={onOpenCommand}
+          >
+            <Search size={17} />
+          </button>
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+          <a className="resume-btn" href={profile.resumeUrl} target="_blank" rel="noreferrer">
+            Résumé <ArrowUpRight size={16} />
+          </a>
+          <button
+            className="mobile-toggle"
+            ref={toggle}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
         </div>
-      )}
+        <AnimatePresence>
+          {open && (
+            <motion.div
+              className="mobile-links"
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.2 }}
+            >
+              {links}
+              <button
+                onClick={() => {
+                  setOpen(false);
+                  toggle.current.focus();
+                  onOpenCommand();
+                }}
+              >
+                Search portfolio <Search size={18} />
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </nav>
     </header>
   );
 }

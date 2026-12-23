@@ -6,6 +6,7 @@ import { useBangaloreTime } from '../hooks/useBangaloreTime';
 export default function Contact() {
   const formRef = useRef(null);
   const istTime = useBangaloreTime();
+  const [subject, setSubject] = useState('');
   const [copied, setCopied] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -27,9 +28,10 @@ export default function Contact() {
     if (!field || !field.matches('input, textarea')) return;
     const supportsUserInvalid =
       typeof CSS !== 'undefined' && CSS.supports && CSS.supports('selector(:user-invalid)');
-    const isInvalid = supportsUserInvalid
-      ? field.matches(':user-invalid')
-      : !field.validity.valid;
+    const isInvalid =
+      supportsUserInvalid && !field.classList.contains('user-invalid-fallback')
+        ? field.matches(':user-invalid')
+        : !field.validity.valid;
 
     if (!supportsUserInvalid) {
       field.classList.toggle('user-invalid-fallback', isInvalid);
@@ -55,6 +57,7 @@ export default function Contact() {
 
   const handleFieldBlur = (event) => syncFieldAria(event.target, true);
   const handleFieldInput = (event) => {
+    if (event.target.validity.valid) event.target.classList.remove('user-invalid-fallback');
     if (event.target.getAttribute('aria-invalid') === 'true') {
       syncFieldAria(event.target, false);
     }
@@ -96,14 +99,15 @@ export default function Contact() {
         setFormSubmitted(true);
         setLiveMessage('Message sent successfully.');
         form.reset();
+        setSubject('');
       } else {
         setSubmitError(
-          `Could not send the form right now — feel free to email me directly at ${profile.email}.`
+          `Could not send the form right now — feel free to email me directly at ${profile.email}.`,
         );
       }
     } catch {
       setSubmitError(
-        `Network error while sending — feel free to email me directly at ${profile.email}.`
+        `Network error while sending — feel free to email me directly at ${profile.email}.`,
       );
     } finally {
       setIsSubmitting(false);
@@ -111,24 +115,25 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-20">
-      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
+    <section id="contact" className="contact chapter shell">
+      <div className="contact-grid">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left 5 Columns: Direct Contact & Channels */}
           <div className="lg:col-span-5 space-y-6">
-            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
-              Contact
-            </p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-ink leading-[1.15]">
-              Open to Full-Stack, Backend &amp; Founding Engineer roles.
+            <div className="eyebrow">08 / Contact</div>
+            <h2 className="display">
+              Let’s <em>talk.</em>
             </h2>
-            <p className="text-[14.5px] text-ink-secondary leading-[1.68]">
-              Based in Bengaluru and comfortable working with remote global teams. Reach out for
-              engineering roles, system architecture walkthroughs, or select client builds.
+            <p className="copy">
+              I’m open to full-stack, backend, founding engineer and forward-deployed roles,
+              including applied AI work. I’m based in Bengaluru and work remotely.
             </p>
-
+            <p className="copy">
+              For a software project, business partnership or MedQ pilot, tell me who you’re
+              building for and what you’d like to change.
+            </p>
             <div className="space-y-3 pt-2 border-t border-line text-[14px]">
-              <div className="flex items-center justify-between gap-3 pt-2">
+              <div className="flex items-center justify-between gap-3 pt-2 flex-wrap">
                 <a href={`mailto:${profile.email}`} className="editorial-link">
                   {profile.email}
                 </a>
@@ -201,6 +206,27 @@ export default function Contact() {
                 </div>
               ) : (
                 <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-4">
+                  <div className="intents">
+                    {['Discuss a role', 'Start a project', 'MedQ pilot', 'Collaborate'].map(
+                      (label) => (
+                        <button
+                          type="button"
+                          id={label === 'MedQ pilot' ? 'pilot-interest' : undefined}
+                          key={label}
+                          aria-pressed={subject === label}
+                          onClick={() => {
+                            setSubject(label);
+                            const field = formRef.current.elements.namedItem('subject');
+                            field.classList.remove('user-invalid-fallback');
+                            field.setAttribute('aria-invalid', 'false');
+                            field.removeAttribute('aria-describedby');
+                          }}
+                        >
+                          {label}
+                        </button>
+                      ),
+                    )}
+                  </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
                       <label htmlFor="contact-name" className="block text-[12px] text-ink-muted">
@@ -220,7 +246,10 @@ export default function Contact() {
                         onInvalid={handleFieldInvalid}
                         className="form-control w-full px-3.5 py-2.5 rounded-lg border border-line bg-canvas text-[14px] text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none transition-colors"
                       />
-                      <p id="contact-name-error" className="field-error items-center gap-1.5 text-xs">
+                      <p
+                        id="contact-name-error"
+                        className="field-error items-center gap-1.5 text-xs"
+                      >
                         <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span>Error: Please enter your name.</span>
                       </p>
@@ -244,7 +273,10 @@ export default function Contact() {
                         onInvalid={handleFieldInvalid}
                         className="form-control w-full px-3.5 py-2.5 rounded-lg border border-line bg-canvas text-[14px] text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none transition-colors"
                       />
-                      <p id="contact-email-error" className="field-error items-center gap-1.5 text-xs">
+                      <p
+                        id="contact-email-error"
+                        className="field-error items-center gap-1.5 text-xs"
+                      >
                         <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span>Error: Enter an email address in the format you@example.com.</span>
                       </p>
@@ -257,18 +289,23 @@ export default function Contact() {
                     </label>
                     <input
                       id="contact-subject"
+                      value={subject}
+                      onChange={(event) => setSubject(event.target.value)}
                       name="subject"
                       type="text"
                       required
                       aria-invalid="false"
                       data-error="contact-subject-error"
-                      placeholder="Role opportunity / Architecture inquiry"
+                      placeholder="What would you like to discuss?"
                       onBlur={handleFieldBlur}
                       onInput={handleFieldInput}
                       onInvalid={handleFieldInvalid}
                       className="form-control w-full px-3.5 py-2.5 rounded-lg border border-line bg-canvas text-[14px] text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none transition-colors"
                     />
-                    <p id="contact-subject-error" className="field-error items-center gap-1.5 text-xs">
+                    <p
+                      id="contact-subject-error"
+                      className="field-error items-center gap-1.5 text-xs"
+                    >
                       <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span>Error: Please add a short subject.</span>
                     </p>
@@ -291,7 +328,10 @@ export default function Contact() {
                       onInvalid={handleFieldInvalid}
                       className="form-control w-full px-3.5 py-2.5 rounded-lg border border-line bg-canvas text-[14px] text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none transition-colors resize-y"
                     />
-                    <p id="contact-message-error" className="field-error items-center gap-1.5 text-xs">
+                    <p
+                      id="contact-message-error"
+                      className="field-error items-center gap-1.5 text-xs"
+                    >
                       <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span>Error: Please write a short message.</span>
                     </p>
@@ -315,9 +355,6 @@ export default function Contact() {
                     >
                       {isSubmitting ? 'Sending...' : 'Send message'}
                     </button>
-                    <span className="font-mono text-[11px] text-ink-muted hidden sm:inline">
-                      Direct via Formspree
-                    </span>
                   </div>
                 </form>
               )}

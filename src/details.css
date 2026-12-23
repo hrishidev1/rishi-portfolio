@@ -1,0 +1,483 @@
+/* Motion stays local to the component and respects the system preference. */
+.nav-links {
+  gap: clamp(15px, 1.7vw, 28px);
+}
+.nav-tools {
+  flex-shrink: 0;
+}
+.role-cycle,
+.role-cycle button {
+  display: inline-flex;
+  align-items: center;
+}
+.role-cycle {
+  gap: 2px;
+  color: var(--accent);
+}
+.role-words {
+  overflow: hidden;
+  position: relative;
+  height: 1.55em;
+  width: 24ch;
+}
+.role-words > span {
+  position: absolute;
+  white-space: nowrap;
+  inset: 0;
+  line-height: 1.55;
+}
+.role-cycle button {
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+}
+.role-cycle button:hover {
+  background: var(--bg-elevated);
+}
+.intro .magnetic {
+  transition:
+    background 0.28s,
+    color 0.28s;
+}
+.count {
+  display: inline-grid;
+  vertical-align: baseline;
+}
+.count > span:not(.visually-hidden) {
+  grid-area: 1/1;
+  text-align: right;
+}
+.count-space {
+  visibility: hidden;
+}
+.capabilities,
+.expertise {
+  border-bottom: 1px solid var(--rule);
+}
+.cap-grid {
+  margin-top: 42px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.cap-card {
+  border-radius: 16px;
+  border: 1px solid var(--rule);
+  padding: clamp(21px, 2vw, 32px);
+  background: var(--bg-canvas);
+  position: relative;
+  transition:
+    background 0.36s,
+    border-color 0.36s,
+    transform 0.4s var(--ease);
+}
+.cap-card button {
+  width: 100%;
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr;
+  row-gap: 28px;
+  color: var(--accent);
+  text-align: left;
+}
+.cap-card button:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+}
+.cap-card button > span {
+  grid-column: 1/-1;
+  font: 470 clamp(26px, 2.25vw, 34px) / 1.1 var(--serif);
+  color: var(--text-primary);
+  letter-spacing: -0.035em;
+}
+.cap-card button svg {
+  transition: transform 0.45s var(--ease);
+}
+.cap-card button svg:nth-child(2) {
+  justify-self: end;
+}
+.cap-card button[aria-expanded='true'] svg:nth-child(2) {
+  transform: rotate(45deg);
+}
+.cap-card p,
+.founder-strip p,
+.current-row p {
+  font-size: 15px;
+  line-height: 1.63;
+  color: var(--text-secondary);
+}
+.cap-card > p {
+  margin-top: 8px;
+  min-height: 3.26em;
+}
+.cap-detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.45s var(--ease),
+    opacity 0.32s;
+}
+.cap-detail > div {
+  overflow: hidden;
+}
+.cap-detail p {
+  margin-top: 18px;
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+}
+.cap-detail[aria-hidden='false'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.cap-card:has([aria-expanded='true']),
+.cap-card:focus-within {
+  border-color: var(--accent);
+  background: var(--bg-surface);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 21px;
+}
+.tags li {
+  padding: 6px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+.studio-intro {
+  align-items: center;
+  margin-bottom: 48px;
+}
+.studio-intro .display,
+.current-grid .display {
+  font-size: clamp(50px, 5.1vw, 78px);
+}
+.copy + .copy {
+  margin-top: 16px;
+}
+.founder-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5%;
+  border-block: 1px solid var(--rule);
+  margin-bottom: 62px;
+  padding-block: 34px;
+}
+.founder-strip h3,
+.current-row h3,
+#skill-panel h3 {
+  font: 460 clamp(27px, 2.15vw, 34px) / 1.15 var(--serif);
+  letter-spacing: -0.03em;
+  margin-bottom: 6px;
+}
+#more-work {
+  scroll-margin-top: 20px;
+}
+.skill-explorer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+  margin-top: 40px;
+  align-items: stretch;
+}
+.skill-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.skill-options button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid var(--rule);
+  font-size: 15px;
+  transition:
+    color 0.28s,
+    background 0.28s;
+}
+.skill-options svg {
+  color: var(--accent);
+  transition: transform 0.4s var(--ease);
+}
+.skill-options [aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.skill-options [aria-pressed='true'] svg {
+  color: currentColor;
+}
+#skill-panel {
+  display: grid;
+  align-content: center;
+  padding: clamp(24px, 3vw, 48px);
+  background: var(--bg-surface);
+  border-radius: 16px;
+}
+#skill-panel h3 {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+.bio-grid {
+  position: relative;
+}
+.bio {
+  position: sticky;
+  top: 118px;
+}
+.timeline {
+  position: relative;
+  margin-left: 6px;
+  border-left: 1px solid var(--rule);
+}
+.trail {
+  position: absolute;
+  top: 0;
+  left: -1px;
+  width: 2px;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: top;
+}
+.timeline article:before {
+  left: -5px;
+}
+.timeline > div:not(.trail) {
+  position: relative;
+}
+.current-grid {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: 8%;
+  align-items: start;
+}
+.current-row {
+  padding: 22px 0;
+  display: grid;
+  grid-template-columns: 110px 1fr auto;
+  gap: 14px;
+  align-items: baseline;
+  border-bottom: 1px solid var(--rule);
+}
+.current-grid > div:last-child > div:first-child .current-row {
+  padding-top: 0;
+}
+.current-row svg {
+  color: var(--accent);
+  transition: transform 0.42s var(--ease);
+}
+.current-row:hover svg {
+  transform: translate(3px, -4px);
+}
+.current-row:hover h3 {
+  color: var(--accent);
+}
+.current-row .eyebrow {
+  font-size: 11px;
+}
+.current-grid > div:last-child > div:last-child a {
+  border: 0;
+}
+#contact.chapter {
+  padding-top: clamp(70px, 8vw, 126px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .cap-card:hover {
+    transform: translateY(-4px);
+    background: var(--bg-surface);
+  }
+  .cap-card:hover .cap-icon,
+  .skill-options button:hover svg {
+    transform: rotate(-8deg) scale(1.13);
+  }
+  .skill-options button[aria-pressed='false']:hover {
+    background: var(--bg-surface);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .paper .waves path {
+    stroke-dasharray: 620;
+    stroke-dashoffset: 620;
+    animation: trace 2.4s var(--ease) forwards;
+    animation-play-state: paused;
+  }
+  .paper .waves.in-view path {
+    animation-play-state: running;
+  }
+  .paper:hover .waves path {
+    animation: wave-motion 3.2s ease-in-out infinite alternate;
+  }
+  @keyframes trace {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes wave-motion {
+    from {
+      stroke-dashoffset: 0;
+      transform: translateY(0);
+    }
+    to {
+      stroke-dashoffset: 0;
+      transform: translateY(7px);
+    }
+  }
+}
+@media (max-width: 1120px) {
+  .nav-links {
+    gap: 16px;
+    font-size: 13px;
+  }
+  .nav-tools .nav-search {
+    display: none;
+  }
+  .cap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .current-grid {
+    grid-template-columns: 0.72fr 1.28fr;
+    gap: 5%;
+  }
+  .skill-explorer {
+    gap: 24px;
+  }
+  .skill-options button {
+    padding: 13px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 985px) {
+  .nav-links {
+    display: none;
+  }
+  .nav-tools .mobile-toggle {
+    display: grid;
+  }
+  .mobile-links {
+    display: grid;
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    padding: 12px 5% 24px;
+    background: var(--bg-canvas);
+    border-bottom: 1px solid var(--rule);
+    box-shadow: 0 20px 38px #0002;
+    max-height: calc(100dvh - 78px);
+    overflow: auto;
+  }
+  .mobile-links > * {
+    padding: 13px 0;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .location-extra {
+    display: none;
+  }
+  .current-row {
+    grid-template-columns: 1fr auto;
+    gap: 7px;
+  }
+  .current-row .eyebrow {
+    grid-column: 1/-1;
+  }
+  .founder-strip {
+    gap: 3%;
+  }
+  .skill-explorer {
+    grid-template-columns: 1fr;
+  }
+  .skill-options {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .skill-options button {
+    gap: 8px;
+  }
+}
+@media (max-width: 740px) {
+  .cap-grid {
+    gap: 12px;
+    margin-top: 26px;
+  }
+  .cap-card button {
+    row-gap: 19px;
+  }
+  .cap-card > p {
+    min-height: 0;
+  }
+  .founder-strip,
+  .current-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .founder-strip {
+    margin-bottom: 38px;
+    padding-block: 24px;
+  }
+  .current-grid {
+    gap: 36px;
+  }
+  .studio-intro {
+    margin-bottom: 26px;
+  }
+  .studio-intro .display,
+  .current-grid .display {
+    font-size: clamp(42px, 11vw, 64px);
+  }
+  .timeline {
+    margin-top: 14px;
+  }
+  .bio {
+    position: static;
+  }
+  .skill-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .skill-explorer {
+    gap: 15px;
+    margin-top: 28px;
+  }
+  #skill-panel {
+    min-height: 285px;
+    align-content: start;
+  }
+  #skill-panel h3 {
+    font-size: 32px;
+  }
+  .role-cycle button {
+    width: 28px;
+    height: 28px;
+  }
+}
+@media (max-width: 600px) {
+  .cap-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 365px) {
+  .location {
+    font-size: 10px;
+    gap: 5px;
+    letter-spacing: 0.05em;
+  }
+  .role-words {
+    width: 22ch;
+  }
+  .skill-options button {
+    font-size: 13px;
+    padding: 12px 9px;
+  }
+}

@@ -1,60 +1,120 @@
-import { clientDeliveries } from '../data/clients';
+import { useState } from 'react';
+import { ArrowUpRight, Plus } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { otherWork } from '../data/clients';
+import Reveal from '../components/Reveal';
 
-export default function ClientWork() {
+export default function ClientWork({ onOpenProject }) {
+  const [expanded, setExpanded] = useState(null);
   return (
-    <section id="clients" className="border-b border-line py-16 sm:py-20">
-      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Left 4 Columns: Narrative */}
-          <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
-              Independent Client Work
-            </p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-ink leading-[1.15]">
-              Four shipped client systems serving <em className="italic text-accent">100+ active users</em>.
+    <section className="studio" id="clients">
+      <div className="shell chapter">
+        <Reveal className="studio-intro">
+          <div>
+            <div className="eyebrow">03 / Founder &amp; Partner</div>
+            <h2 className="display">
+              Building a company <em>while building software.</em>
             </h2>
-            <p className="text-[14.5px] text-ink-secondary leading-[1.68]">
-              End-to-end independent software engineering — direct stakeholder discovery, relational
-              schema modeling, RBAC, and cloud deployment across AWS, Cloudflare, Railway, and
-              Vercel.
-            </p>
-            <p className="font-mono text-[11px] text-ink-muted pt-1">
-              Freelance · 2026 — Present · Bengaluru
-            </p>
           </div>
-
-          {/* Right 8 Columns: 2x2 Architectural Ledger */}
-          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 border-t border-l border-line">
-            {clientDeliveries.map((client) => (
-              <article
-                key={client.id}
-                className="border-r border-b border-line p-6 sm:p-7 flex flex-col justify-between gap-5 bg-canvas hover:bg-surface/60 transition-colors"
-              >
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between gap-3">
-                    <h3 className="text-[16px] font-medium text-ink tracking-[-0.01em]">
-                      {client.name}
-                    </h3>
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-ink-muted shrink-0">
-                      <span
-                        className={`w-1.5 h-1.5 rounded-full ${
-                          client.status === 'Live' ? 'bg-live' : 'bg-ink-muted'
-                        }`}
-                        aria-hidden="true"
-                      />
-                      {client.status}
-                    </span>
-                  </div>
-                  <p className="text-[14px] text-ink-secondary leading-[1.6]">{client.scope}</p>
-                </div>
-
-                <div className="pt-3 border-t border-line font-mono text-[11px] text-ink-muted">
-                  {client.stack}
-                </div>
-              </article>
-            ))}
+          <div>
+            <p className="copy">
+              As a founder and partner at ZeroWait Solutions, I work on both sides of a project. I
+              meet prospective clients, agree on priorities and scope, then take responsibility for
+              design, engineering and delivery.
+            </p>
+            <p className="copy">
+              A launch can be the start of a long relationship. At Anya Care, we’ve moved from
+              building the product to supporting the team with monthly maintenance.
+            </p>
+            <a
+              className="link-btn"
+              href="https://zerowaitsolutions.com/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Visit ZeroWait Solutions <ArrowUpRight size={17} />
+            </a>
           </div>
-        </div>
+        </Reveal>
+        <Reveal className="founder-strip">
+          <article>
+            <h3>Four client launches</h3>
+            <p>Happy Hearts, Anya Care, Woodwill and f80 serve 100+ active users between them.</p>
+          </article>
+          <article>
+            <h3>Four industries</h3>
+            <p>My work spans healthcare, education, commerce and independent media.</p>
+          </article>
+          <article>
+            <h3>Beyond delivery</h3>
+            <p>
+              I stay involved in testing, deployment and maintenance, and help clients decide which
+              changes to make next.
+            </p>
+          </article>
+        </Reveal>
+        <h3 className="eyebrow" id="more-work">
+          More client work &amp; products
+        </h3>
+        {otherWork.map((work, i) => {
+          const open = expanded === i;
+          return (
+            <article className="index-row" key={work.name}>
+              <h4>
+                <button
+                  aria-expanded={open}
+                  aria-controls={'entry-' + i}
+                  onClick={() => setExpanded(open ? null : i)}
+                >
+                  <b>{work.name}</b>
+                  <span>{work.area}</span>
+                  <small>{work.status}</small>
+                  <Plus />
+                </button>
+              </h4>
+              <div id={'entry-' + i}>
+                <AnimatePresence initial={false}>
+                  {open && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.34, ease: [0.2, 0.72, 0.25, 1] }}
+                      style={{ overflow: 'hidden' }}
+                    >
+                      <div className="entry">
+                        <div>
+                          <p className="copy">{work.copy}</p>
+                          <p className="copy">{work.role}</p>
+                          <ul className="tags">
+                            {work.skills.map((skill) => (
+                              <li key={skill}>{skill}</li>
+                            ))}
+                          </ul>
+                          {work.url && (
+                            <a
+                              className="link-btn"
+                              href={work.url}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              Visit website <ArrowUpRight size={17} />
+                            </a>
+                          )}
+                          {work.slug && (
+                            <button className="link-btn" onClick={() => onOpenProject(work.slug)}>
+                              About the project <ArrowUpRight size={17} />
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );
